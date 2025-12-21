@@ -11,14 +11,14 @@ Short tandem repeats analysis tool (STRAT).
 ## 1. Setup
 
 ```
-cd /repos
+cd ~/repositories
 git clone https://github.com/vladimirtomic/strat.git
 ```
 
 ### 1.1 Build STRAT docker image
 
 ```
-cd /repos/strat/dockerfiles/strat
+cd ~/repositories/strat/dockerfiles/strat
 docker build -t strat:latest .
 ```
 
@@ -29,8 +29,8 @@ docker run \
 --rm \
 -it \
 -p 8888:8888 \
--v /repos/strat/:/opt/repos/strat/ \
--v /data/:/opt/data/ \
+-v ~/repositories/strat/:/opt/repositories/strat/ \
+-v ~/data/:/opt/data/ \
 strat:latest
 ```
 
@@ -44,15 +44,15 @@ jupyter notebook --ip 0.0.0.0 --port 8888 --no-browser --allow-root
 docker run \
 --rm \
 -it \
--v /repos/strat/:/opt/repos/strat/ \
--v /data/:/opt/data/ \
+-v ~/repositories/strat/:/opt/repositories/strat/ \
+-v ~/data/:/opt/data/ \
 strat:latest
 ```
 
 #### 1.3.1 Execute STRAT prepare script
 
 ```
-python /opt/repos/strat/scripts/strat_prepare.py \
+python /opt/repositories/strat/scripts/strat_prepare.py \
 --prefix 'AGAAAGAAATGGTCTGTGATCCCCC' \
 --suffix 'CATTCCCGGCTACAAGGACCCTTCG' \
 --motif 'CAG' \
@@ -71,7 +71,7 @@ cat /opt/data/bc3_1/output/guppy/*.ontarget.tsv 1> /opt/data/workdir/bc3_1.guppy
 #### 1.3.3 Execute STRAT process script
 
 ```
-python /opt/repos/strat/scripts/strat_process.py \
+python /opt/repositories/strat/scripts/strat_process.py \
 --motif 'CAG' \
 --threshold '1' \
 --input_path '/opt/data/workdir/bc3_1.guppy.ontarget.tsv' \
