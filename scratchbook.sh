@@ -1,4 +1,20 @@
 # ----------
+# 2026-01-17
+# ----------
+
+docker run \
+--rm \
+-it \
+-p 8888:8888 \
+-v ~/repositories/strat/:/opt/repositories/strat/ \
+-v ~/data/:/opt/data/ \
+-v ~/data/out/:/opt/data_out/ \
+strat:latest
+
+# Run notebooks inside the docker container
+jupyter notebook --ip 0.0.0.0 --port 8888 --no-browser --allow-root
+
+# ----------
 # 2024-07-13
 # ----------
 
