@@ -12,6 +12,8 @@ strat:latest
 export CALLER=guppy
 export PREFIX=AGAAAGAAATGGTCTGTGATCCCCC
 export SUFFIX=CATTCCCGGCTACAAGGACCCTTCG
+export MOTIF_PRIM=CAG
+export MOTIF_SCND=CAG
 
 export DATASET=bc7_1_18
 export DATASET=bc7_1_19
@@ -31,6 +33,8 @@ export DATASET=bc7_2_24
 export CALLER=guppy
 export PREFIX=TAAGATAATATATTTTTAAAAAATG
 export SUFFIX=TAAAGCCAGGTTTTCTAACATGAAG
+export MOTIF_PRIM=CAG
+export MOTIF_SCND=TAG
 
 export DATASET=sca8_2_11
 export DATASET=sca8_2_12
@@ -43,7 +47,6 @@ export DATASET=sca8_2_20
 python /opt/repos/strat/scripts/strat_prepare.py \
 --prefix "$PREFIX" \
 --suffix "$SUFFIX" \
---motif 'CAG' \
 --tolerance '{e<=5}' \
 --cores 2 \
 --input_path "/opt/data/$DATASET/fastq/$CALLER/" \
@@ -54,7 +57,8 @@ python /opt/repos/strat/scripts/strat_prepare.py \
 cat /opt/data/$DATASET/output/$CALLER/*.ontarget.tsv 1> /opt/data/workdir/$DATASET.$CALLER.ontarget.tsv
 
 python /opt/repos/strat/scripts/strat_process.py \
---motif 'CAG' \
+--motif_prim "$MOTIF_PRIM" \
+--motif_scnd "$MOTIF_SCND" \
 --threshold '1' \
 --input_path "/opt/data/workdir/$DATASET.$CALLER.ontarget.tsv" \
 --output_path "/opt/data/workdir/" \

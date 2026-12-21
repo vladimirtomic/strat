@@ -1,6 +1,7 @@
 import argparse
 from csv import QUOTE_NONE
 from datetime import datetime
+from os.path import basename, join
 import matplotlib.pyplot as plt
 import matplotlib.ticker as plticker
 import numpy as np
@@ -70,8 +71,8 @@ def parse_arguments():
     parser.add_argument('--motif_prim', type=str, required=True, help="Primary 5' repeat region motif (ex. 'CAG')")
     parser.add_argument('--motif_scnd', type=str, required=True, help="Secondary 3' Repeat region motif (ex. 'TAG')")
     parser.add_argument('--threshold', type=int, required=True, help='Minimum number of inserts of each size (ex. "100")')
-    parser.add_argument('--input_path', type=str, required=True, help='Path to TSV file containing output of STRAT Prepare (ex. "/data/fastqs/")')
-    parser.add_argument('--output_path', type=str, required=True, help='Path to directory to store output files (ex. "/data/outputs/")')
+    parser.add_argument('--input_path', type=str, required=True, help='Path to TSV file containing merged output of STRAT Prepare (ex. "/data/workdir/bc3_1.guppy.ontarget.tsv")')
+    parser.add_argument('--output_path', type=str, required=True, help='Path to directory to store output files (ex. "/data/outputs")')
     
     return parser
 
@@ -290,8 +291,8 @@ def main():
     df = lengths(df, COLUMNS_SEQ_ALN, COLUMNS_LEN_ALN)
     print(f'{datetime.now()} - STRAT Process - Calculated lengths of inserts')
 
-    name = '.'.join(input_path.split('/')[-1].split('.')[:-1])
-    output_processed = f'{output_path}{name}.processed.tsv'
+    name = '.'.join(basename(input_path).split('.')[:-1])
+    output_processed = join(output_path, f'{name}.processed.tsv')
     df[[
         'id', 'direction',
         'len_ins', 'len_ins_aln', 'len_ins_ext', 'len_ins_ext_aln',
@@ -302,33 +303,33 @@ def main():
     # Generate consensus strings per insert size
     abundant_lengths = get_abundant_lengths(df, 'ins', 'len_ins', threshold)
     dfc = get_consensus_strings(df, abundant_lengths, 'ins', 'len_ins', DIRECTIONS)
-    output_consensus = f'{output_path}{name}.processed.consensus.tsv'
+    output_consensus = join(output_path, f'{name}.processed.consensus.tsv')
     dfc.to_csv(output_consensus, index=False, sep='\t')
     print(f'{datetime.now()} - STRAT Process - Written {len(dfc)} consensus inserts to {output_consensus}')
 
     # Generate consensus strings per aligned insert size
     abundant_lengths = get_abundant_lengths(df, 'ins_aln', 'len_ins_aln', threshold)
     dfc = get_consensus_strings(df, abundant_lengths, 'ins_aln', 'len_ins_aln', DIRECTIONS)
-    output_consensus = f'{output_path}{name}.processed.consensus.aln.tsv'
+    output_consensus = join(output_path, f'{name}.processed.consensus.aln.tsv')
     dfc.to_csv(output_consensus, index=False, sep='\t')
     print(f'{datetime.now()} - STRAT Process - Written {len(dfc)} aligned consensus inserts to {output_consensus}')
 
     # Generate consensus strings per extended insert size
     abundant_lengths = get_abundant_lengths(df, 'ins_ext', 'len_ins_ext', threshold)
     dfc = get_consensus_strings(df, abundant_lengths, 'ins_ext', 'len_ins_ext', DIRECTIONS)
-    output_consensus = f'{output_path}{name}.processed.consensus.ext.tsv'
+    output_consensus = join(output_path, f'{name}.processed.consensus.ext.tsv')
     dfc.to_csv(output_consensus, index=False, sep='\t')
     print(f'{datetime.now()} - STRAT Process - Written {len(dfc)} extended consensus inserts to {output_consensus}')
 
     # Generate consensus strings per extended aligned insert size
     abundant_lengths = get_abundant_lengths(df, 'ins_ext_aln', 'len_ins_ext_aln', threshold)
     dfc = get_consensus_strings(df, abundant_lengths, 'ins_ext_aln', 'len_ins_ext_aln', DIRECTIONS)
-    output_consensus = f'{output_path}{name}.processed.consensus.ext.aln.tsv'
+    output_consensus = join(output_path, f'{name}.processed.consensus.ext.aln.tsv')
     dfc.to_csv(output_consensus, index=False, sep='\t')
     print(f'{datetime.now()} - STRAT Process - Written {len(dfc)} extended aligned consensus inserts to {output_consensus}')
 
     # # Plot histogram
-    # output_histogram = f'{output_path}inserts.ontarget.ext.png'
+    # output_histogram = join(output_path, 'inserts.ontarget.ext.png')
     # plot_histogram(df.sort_values('direction'), 'len_ins_ext_adj', 'direction', output_histogram)
     # print(f'{datetime.now()} - STRAT Process - Plotted insert length histogram to {output_histogram}')
 

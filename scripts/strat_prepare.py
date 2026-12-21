@@ -5,7 +5,7 @@ from multiprocessing.dummy import Pool
 import regex
 from os import listdir
 from os import sched_getaffinity
-from os.path import isfile, join
+from os.path import basename, isfile, join
 
 
 DIRECTIONS = ['fwd', 'rev']
@@ -24,11 +24,10 @@ def parse_arguments():
     # Define string parameters
     parser.add_argument('--prefix', type=str, required=True, help='Prefix flank sequence of the repeat region (ex. "AGAAAGAAATGGTCTGTGATCCCCC")')
     parser.add_argument('--suffix', type=str, required=True, help='Suffix flank sequence of the repeat region (ex. "CATTCCCGGCTACAAGGACCCTTCG")')
-    parser.add_argument('--motif', type=str, required=True, help='Repeat region motif (ex. "CAG")')
     parser.add_argument('--tolerance', type=str, required=True, help='Regex error tolerance configuration (ex. "{e<=5}")')
     parser.add_argument('--cores', type=int, required=True, help='Number of CPU cores to utilize (ex. 2)')
-    parser.add_argument('--input_path', type=str, required=True, help='Path to directory containing input FASTQ(.GZ) files (ex. "/data/fastqs/")')
-    parser.add_argument('--output_path', type=str, required=True, help='Path to directory to store output files (ex. "/data/outputs/")')
+    parser.add_argument('--input_path', type=str, required=True, help='Path to directory containing input FASTQ(.GZ) files (ex. "/data/fastqs")')
+    parser.add_argument('--output_path', type=str, required=True, help='Path to directory to store output files (ex. "/data/outputs")')
     
     return parser
 
@@ -90,10 +89,10 @@ class ReadProcessor:
 
 def process_fastq(fastq_path, output_path, read_processor):
     print(f'{datetime.now()} - {fastq_path}')
-    fastq_name = fastq_path.split('/')[-1]
+    fastq_name = basename(fastq_path)
     gzipped = fastq_name.endswith('.gz')
-    ontarget_output_path = f'{output_path}{fastq_name}.ontarget.tsv'
-    # offtarget_output_path = f'{output_path}{fastq_name}.offtarget.tsv'
+    ontarget_output_path = join(output_path, f'{fastq_name}.ontarget.tsv')
+    # offtarget_output_path = join(output_path, f'{fastq_name}.offtarget.tsv')
     openner = gzip.open if gzipped else open
 
     with openner(fastq_path, 'rt') as f, open(ontarget_output_path, 'wt') as o:
@@ -131,7 +130,6 @@ def main():
     # Access the values of the parameters
     prefix = args.prefix
     suffix = args.suffix
-    motif = args.motif
     tolerance = args.tolerance
     cores = args.cores
     input_path = args.input_path
@@ -140,7 +138,6 @@ def main():
     # Log provided parameters
     print(f'prefix: {prefix}')
     print(f'suffix: {suffix}')
-    print(f'motif: {motif}')
     print(f'tolerance: {tolerance}')
     print(f'cores: {cores}')
     print(f'input_path: {input_path}')

@@ -55,7 +55,6 @@ strat:latest
 python /opt/repositories/strat/scripts/strat_prepare.py \
 --prefix 'AGAAAGAAATGGTCTGTGATCCCCC' \
 --suffix 'CATTCCCGGCTACAAGGACCCTTCG' \
---motif 'CAG' \
 --tolerance '{e<=5}' \
 --cores 2 \
 --input_path '/opt/data/bc3_1/fastq/guppy/' \
@@ -72,7 +71,8 @@ cat /opt/data/bc3_1/output/guppy/*.ontarget.tsv 1> /opt/data/workdir/bc3_1.guppy
 
 ```
 python /opt/repositories/strat/scripts/strat_process.py \
---motif 'CAG' \
+--motif_prim 'CAG' \
+--motif_scnd 'CAG' \
 --threshold '1' \
 --input_path '/opt/data/workdir/bc3_1.guppy.ontarget.tsv' \
 --output_path '/opt/data/workdir/' \
