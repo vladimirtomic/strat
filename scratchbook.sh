@@ -1,4 +1,16 @@
 # ----------
+# 2026-03-03
+# ----------
+
+docker run \
+--rm \
+-it \
+-v ~/repositories/strat/:/opt/repositories/strat/ \
+-v ~/data/:/opt/data/ \
+-v ~/data/out/:/opt/data_out/ \
+strat:latest
+
+# ----------
 # 2026-01-17
 # ----------
 
