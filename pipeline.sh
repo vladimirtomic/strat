@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
 # STRAT pipeline for one dataset: prepare -> merge -> process.
 # Expects (set by the cases*.sh scripts):
-#   Paths:      STRAT_DIR (repo root), DATA_DIR (input data root), OUT_DIR (output root)
-#   Dataset:    DATASET, CALLER
+#   Paths:      STRAT_DIR (repo root), FASTQ_DIR (folder with the input FASTQ files), OUT_DIR (output root)
+#   Names:      DATASET, CALLER (used to name the output files)
 #   Parameters: PREFIX, SUFFIX, TOLERANCE, CORES, MOTIF_PRIM, MOTIF_SCND
 #
 # Folder paths are given without a trailing "/" (one is tolerated) and joined with "/" here.
 #
 # Folders used:
 #   $STRAT_DIR/scripts                        strat_prepare.py, strat_process.py
-#   $DATA_DIR/$DATASET/fastq/$CALLER          input FASTQ(.GZ) files
-#   $DATA_DIR/$DATASET/output/$CALLER         per-FASTQ output of strat_prepare.py
+#   $FASTQ_DIR                                input FASTQ(.GZ) files, only read, never written to
+#   $OUT_DIR/prepare/$DATASET.$CALLER         per-FASTQ output of strat_prepare.py
 #   $OUT_DIR/workdir                          merged TSV, strat_process.py output, logs
 
 # ---------- Preflight ----------
 
 # 1. All required environment variables are set and non-empty
 missing=()
-for var in STRAT_DIR DATA_DIR OUT_DIR DATASET CALLER PREFIX SUFFIX TOLERANCE CORES MOTIF_PRIM MOTIF_SCND; do
+for var in STRAT_DIR FASTQ_DIR OUT_DIR DATASET CALLER PREFIX SUFFIX TOLERANCE CORES MOTIF_PRIM MOTIF_SCND; do
     [ -n "${!var:-}" ] || missing+=("$var")
 done
 if [ ${#missing[@]} -gt 0 ]; then
@@ -26,8 +26,8 @@ if [ ${#missing[@]} -gt 0 ]; then
 fi
 
 SCRIPTS_DIR="${STRAT_DIR%/}/scripts"
-FASTQ_DIR="${DATA_DIR%/}/$DATASET/fastq/$CALLER"
-PREPARE_DIR="${DATA_DIR%/}/$DATASET/output/$CALLER"
+FASTQ_DIR="${FASTQ_DIR%/}"
+PREPARE_DIR="${OUT_DIR%/}/prepare/$DATASET.$CALLER"
 WORKDIR="${OUT_DIR%/}/workdir"
 
 # 2. Scripts exist

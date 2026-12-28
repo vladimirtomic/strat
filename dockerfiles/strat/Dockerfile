@@ -1,6 +1,10 @@
-FROM python:3.8.18
+# Build from the repo root, so that requirements.txt is available:
+# docker build -t strat:latest -f dockerfiles/strat/Dockerfile .
+FROM python:3.14.11
 
-RUN pip install --upgrade pip && pip install string2string==0.0.150 regex==2023.12.25 jupyter==1.0.0 pandas==2.0.3 seaborn==0.13.1
+COPY requirements.txt /opt/requirements.txt
+
+RUN pip install --upgrade pip && pip install -r /opt/requirements.txt
 
 WORKDIR /opt
 

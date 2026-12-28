@@ -7,7 +7,6 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw
 import seaborn as sns
-from string2string.alignment import NeedlemanWunsch
 
 
 DIRECTIONS = ['fwd', 'rev']
@@ -56,16 +55,6 @@ COLUMNS_LEN = [
     'len_ins_ext',
     'len_ins_ext_aln',
 ]
-
-MATCH_WEIGHT = 10
-MISMATCH_WEIGHT = -8
-GAP_WEIGHT = -9
-NW = NeedlemanWunsch(
-    match_weight=MATCH_WEIGHT,
-    mismatch_weight=MISMATCH_WEIGHT,
-    gap_weight=GAP_WEIGHT,
-    gap_char=''
-)
 
 COLORS = {
     'A': '#3DA853',  # green

@@ -23,4 +23,10 @@ When changing Python or shell scripts, match what is already there instead of in
 
 - **Python** (`scripts/`): `argparse` with `required=True` options and a `parse_arguments()` function, a `main()` function, constants in UPPER_CASE at module level, small plain functions, f-strings, and progress logs printed as `f'{datetime.now()} - STRAT <Step> - <message>'`.
 - **Shell** (`pipeline.sh`, `cases*.sh`): one long option per line with `\` continuation, quoted `"$VARS"`, and stdout/stderr redirected with `1>` / `2>` to `.std.out` / `.std.err` files.
-- **Libraries**: use only the standard library and what the `dockerfiles/strat` image installs (`regex`, `pandas`, `seaborn`/`matplotlib`, `string2string`, plus their dependencies such as `numpy` and `Pillow`). Ask before adding any new dependency.
+- **Libraries**: use only the standard library and what `requirements.txt` lists (`regex`, `pandas`, `numpy`, `seaborn`/`matplotlib`, `pillow`, and `jupyter` for notebooks). Do not use `string2string`, it was removed. Ask before adding any new dependency.
+
+## Sequences: always in forward-strand nucleotides
+
+- Always describe sequences, motifs, interrupts and errors in forward-strand nucleotides, also for reverse reads (say `CAG`, not `CTG`).
+- `scripts/strat_process.py` reverse-complements reverse reads, so the inserts in `*.processed.tsv` and the consensus files are already in forward orientation.
+- `*.ontarget.tsv` from `scripts/strat_prepare.py` is not: rows with direction `rev` are as sequenced. Reverse-complement their sequences, reverse their quality strings, and swap the prefix and suffix flanks before describing or comparing them.

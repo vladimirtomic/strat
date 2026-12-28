@@ -1,7 +1,7 @@
 import argparse
 from datetime import datetime
 import gzip
-from multiprocessing.dummy import Pool
+from multiprocessing import Pool
 import regex
 from os import listdir
 from os import sched_getaffinity
@@ -43,6 +43,69 @@ def chop(string, start, end):
     return prefix_flank, ins, suffix_flank
 
 
+def parse_max_errors(tolerance):
+    # Only the "{e<=N}" format can be pre-checked, other formats return None
+    m = regex.fullmatch(r'\{e<=(\d+)\}', tolerance)
+    return int(m.group(1)) if m else None
+
+
+def find_candidate_ends(flank, seq, max_errors):
+    # Myers' bit-parallel edit distance: all positions in seq where the flank
+    # can end with at most max_errors substitutions, insertions and deletions
+    n = len(flank)
+    mask = (1 << n) - 1
+    last = 1 << (n - 1)
+
+    # For each base, mark the flank positions where it occurs
+    positions = {}
+    for i, base in enumerate(flank):
+        positions[base] = positions.get(base, 0) | (1 << i)
+
+    up, down = mask, 0
+    errors = n
+    ends = []
+    for i, base in enumerate(seq):
+        match = positions.get(base, 0)
+        d0 = (((match & up) + up) ^ up) | match | down
+        h_up = down | (~(d0 | up) & mask)
+        h_down = up & d0
+        if h_up & last:
+            errors += 1
+        elif h_down & last:
+            errors -= 1
+        h_up = (h_up << 1) & mask
+        h_down = (h_down << 1) & mask
+        up = h_down | (~(d0 | h_up) & mask)
+        down = h_up & d0
+        if errors <= max_errors:
+            ends.append(i + 1)
+
+    return ends
+
+
+def find_flank(flank, seq, tolerance, max_errors):
+    # Returns (start, end) positions in seq for each match of the flank
+    if max_errors is None:
+        windows = [(0, len(seq))]
+    else:
+        # Group nearby candidate ends, to run the slow fuzzy search only around them
+        regions = []
+        for end in find_candidate_ends(flank, seq, max_errors):
+            if regions and end - regions[-1][1] <= 2 * (len(flank) + max_errors):
+                regions[-1][1] = end
+            else:
+                regions.append([end, end])
+        margin = 2 * max_errors
+        windows = [(max(0, first - len(flank) - margin), last + margin) for first, last in regions]
+
+    matches = []
+    for offset, stop in windows:
+        for m in regex.finditer(f'({flank})' + tolerance, seq[offset:stop], flags=regex.ENHANCEMATCH):
+            matches.append((offset + m.start(), offset + m.end()))
+
+    return matches
+
+
 class ReadProcessor:
     def __init__(
         self,
@@ -51,23 +114,25 @@ class ReadProcessor:
         tolerance
     ):
         self.prefix = {
-            'fwd': f'({prefix})' + tolerance,
-            'rev': f'({rev_comp(suffix, COMPLEMENT)})' + tolerance
+            'fwd': prefix,
+            'rev': rev_comp(suffix, COMPLEMENT)
         }
         self.suffix = {
-            'fwd': f'({suffix})' + tolerance,
-            'rev': f'({rev_comp(prefix, COMPLEMENT)})' + tolerance
+            'fwd': suffix,
+            'rev': rev_comp(prefix, COMPLEMENT)
         }
+        self.tolerance = tolerance
+        self.max_errors = parse_max_errors(tolerance)
 
     def process_read(self, id, seq, opt, qual):
         row = ['offtarget', id, seq, qual]
         ress = []
         for k in DIRECTIONS:
-            prefixes = regex.findall(self.prefix[k], seq)
-            suffixes = regex.findall(self.suffix[k], seq)
+            prefixes = find_flank(self.prefix[k], seq, self.tolerance, self.max_errors)
+            suffixes = find_flank(self.suffix[k], seq, self.tolerance, self.max_errors)
             if len(prefixes) == 1 and len(suffixes) == 1:
-                start = seq.index(prefixes[0]) + len(prefixes[0])
-                end = seq.index(suffixes[0])
+                start = prefixes[0][1]
+                end = suffixes[0][0]
                 if end > start:
                     direction = k
                     prefix_flank, ins, suffix_flank = chop(seq, start, end)

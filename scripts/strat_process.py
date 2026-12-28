@@ -8,7 +8,6 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw
 import seaborn as sns
-from string2string.alignment import NeedlemanWunsch
 
 
 DIRECTIONS = ['fwd', 'rev']
@@ -44,16 +43,6 @@ COLUMNS_LEN_EXT = ['len_ins_ext']
 
 COLUMNS_SEQ_ALN = ['ins_aln', 'ins_ext_aln']
 COLUMNS_LEN_ALN = ['len_ins_aln', 'len_ins_ext_aln']
-
-MATCH_WEIGHT = 10
-MISMATCH_WEIGHT = -8
-GAP_WEIGHT = -9
-NW = NeedlemanWunsch(
-    match_weight=MATCH_WEIGHT,
-    mismatch_weight=MISMATCH_WEIGHT,
-    gap_weight=GAP_WEIGHT,
-    gap_char=''
-)
 
 COLORS = {
     'A': '#3DA853',  # green
@@ -135,14 +124,8 @@ def group(df, column_seq, column_len, cutoff=120000):
     return dfg
 
 
-def fit_target(t, len_motif, nw=NW):
+def fit_target(t, len_motif):
     if t is not None and len(t) > 0 and len(t) % len_motif != 0:
-        # source = int(np.round((len(t) / 3))) * motif
-        # aligned_source, aligned_target = nw.get_alignment(source, t, return_score_matrix=False)
-        # aligned_source = aligned_source.split(' | ')
-        # aligned_target = aligned_target.split(' | ')
-        # return ''.join(t for s, t in zip(aligned_source, aligned_target) if s != ' ')
-
         len_fill = len_motif - len(t) % len_motif
         fill = ''.join('I' for _ in range(len_fill))
         t = t + fill
