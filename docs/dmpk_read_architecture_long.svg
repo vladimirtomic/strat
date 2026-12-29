@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" width="1380" height="705" role="img">
+<title>DMPK read architecture, long amplicon, forward and reverse</title>
+<desc>Forward: adapter 28, barcode 40, left sequence 77, CAG insert, right sequence 140, barcode 40, adapter about 9 bases. Reverse: adapter 28, barcode 40, right sequence 140, CTG insert, left sequence 77, barcode 40, adapter about 9 bases.</desc>
+<style>text { font-family: Arial, Helvetica, sans-serif } .s { font-size: 11px } .h { font-size: 14px; font-weight: bold }</style>
+<rect width="920" height="470" fill="#FFFFFF"/>
+<text class="h" x="40.0" y="30" text-anchor="start" fill="#2C2C2C">Forward read</text>
+<path d="M40.0 64V84M37.0 75L43.0 69" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="69.4" y="60" text-anchor="middle" fill="#2C2C2C">28</text>
+<rect x="48.7" y="88" width="12" height="6" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
+<rect x="78.1" y="88" width="12" height="6" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
+<polygon points="40.0,94 98.8,94 98.8,136 40.0,136" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
+<text class="s" x="69.4" y="119" text-anchor="middle" fill="#2C2C2C">Adapter</text>
+<path d="M98.8 64V84M95.8 75L101.8 69" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="140.8" y="60" text-anchor="middle" fill="#2C2C2C">40</text>
+<rect x="106.8" y="88" width="12" height="6" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<rect x="134.8" y="88" width="12" height="6" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<rect x="162.8" y="88" width="12" height="6" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<polygon points="98.8,94 182.8,94 182.8,136 98.8,136" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<text class="s" x="140.8" y="119" text-anchor="middle" fill="#26215C">Barcode</text>
+<path d="M182.8 64V84M179.8 75L185.8 69" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="263.6" y="60" text-anchor="middle" fill="#2C2C2C">77</text>
+<rect x="190.3" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="217.2" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="244.2" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="271.1" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="298.1" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="325.0" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<polygon points="182.8,94 344.5,94 344.5,136 182.8,136" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="s" x="263.6" y="119" text-anchor="middle" fill="#04342C">Left sequence</text>
+<path d="M344.5 64V84M341.5 75L347.5 69" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="404.0" y="60" text-anchor="middle" fill="#2C2C2C">variable</text>
+<rect x="353.4" y="88" width="12" height="6" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.8"/>
+<rect x="383.1" y="88" width="12" height="6" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.8"/>
+<rect x="412.9" y="88" width="12" height="6" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.8"/>
+<rect x="442.6" y="88" width="12" height="6" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.8"/>
+<polygon points="344.5,94 431.5,94 425.5,108 431.5,122 425.5,136 344.5,136" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.8"/>
+<polygon points="439.5,94 463.5,94 463.5,136 433.5,136 439.5,122 433.5,108" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.8"/>
+<text class="s" x="387.0" y="119" text-anchor="middle" fill="#4A1B0C">CAG insert</text>
+<path d="M463.5 64V84M460.5 75L466.5 69" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="610.5" y="60" text-anchor="middle" fill="#2C2C2C">140</text>
+<rect x="470.9" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="497.6" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="524.3" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="551.0" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="577.8" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="604.5" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="631.2" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="658.0" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="684.7" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="711.4" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="738.1" y="88" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<polygon points="463.5,94 757.5,94 757.5,136 463.5,136" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="s" x="610.5" y="119" text-anchor="middle" fill="#04342C">Right sequence</text>
+<path d="M757.5 64V84M754.5 75L760.5 69" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="799.5" y="60" text-anchor="middle" fill="#2C2C2C">40</text>
+<rect x="765.5" y="88" width="12" height="6" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<rect x="793.5" y="88" width="12" height="6" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<rect x="821.5" y="88" width="12" height="6" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<polygon points="757.5,94 841.5,94 841.5,136 757.5,136" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<text class="s" x="799.5" y="119" text-anchor="middle" fill="#26215C">Barcode</text>
+<path d="M841.5 64V84M838.5 75L844.5 69" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="851.0" y="60" text-anchor="middle" fill="#2C2C2C">~9</text>
+<rect x="845.0" y="88" width="12" height="6" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
+<polygon points="841.5,94 860.4,94 856.4,108 860.4,122 856.4,136 841.5,136" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
+<path d="M860.4 64V84M857.4 75L863.4 69M40 72H860.4" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<path d="M292.0 142V154M344.5 142V154M292.0 150H344.5" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="318.2" y="168" text-anchor="middle" fill="#2C2C2C">Prefix 25</text>
+<path d="M463.5 142V154M516.0 142V154M463.5 150H516.0" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="489.8" y="168" text-anchor="middle" fill="#2C2C2C">Suffix 25</text>
+<path d="M182.8 178V190M237.4 178V190M182.8 186H237.4" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="210.1" y="204" text-anchor="middle" fill="#2C2C2C">DM101 26</text>
+<path d="M705.0 178V190M757.5 178V190M705.0 186H757.5" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="731.2" y="204" text-anchor="middle" fill="#2C2C2C">DMxxx 25</text>
+<text class="h" x="40.0" y="244" text-anchor="start" fill="#2C2C2C">Reverse read</text>
+<path d="M40.0 278V298M37.0 289L43.0 283" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="69.4" y="274" text-anchor="middle" fill="#2C2C2C">28</text>
+<rect x="48.7" y="302" width="12" height="6" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
+<rect x="78.1" y="302" width="12" height="6" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
+<polygon points="40.0,308 98.8,308 98.8,350 40.0,350" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
+<text class="s" x="69.4" y="333" text-anchor="middle" fill="#2C2C2C">Adapter</text>
+<path d="M98.8 278V298M95.8 289L101.8 283" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="140.8" y="274" text-anchor="middle" fill="#2C2C2C">40</text>
+<rect x="106.8" y="302" width="12" height="6" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<rect x="134.8" y="302" width="12" height="6" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<rect x="162.8" y="302" width="12" height="6" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<polygon points="98.8,308 182.8,308 182.8,350 98.8,350" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<text class="s" x="140.8" y="333" text-anchor="middle" fill="#26215C">Barcode</text>
+<path d="M182.8 278V298M179.8 289L185.8 283" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="329.8" y="274" text-anchor="middle" fill="#2C2C2C">140</text>
+<rect x="190.2" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="216.9" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="243.6" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="270.3" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="297.1" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="323.8" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="350.5" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="377.3" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="404.0" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="430.7" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="457.4" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<polygon points="182.8,308 476.8,308 476.8,350 182.8,350" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="s" x="329.8" y="333" text-anchor="middle" fill="#04342C">Right sequence</text>
+<path d="M476.8 278V298M473.8 289L479.8 283" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="536.3" y="274" text-anchor="middle" fill="#2C2C2C">variable</text>
+<rect x="485.7" y="302" width="12" height="6" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.8"/>
+<rect x="515.4" y="302" width="12" height="6" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.8"/>
+<rect x="545.2" y="302" width="12" height="6" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.8"/>
+<rect x="574.9" y="302" width="12" height="6" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.8"/>
+<polygon points="476.8,308 563.8,308 557.8,322 563.8,336 557.8,350 476.8,350" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.8"/>
+<polygon points="571.8,308 595.8,308 595.8,350 565.8,350 571.8,336 565.8,322" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.8"/>
+<text class="s" x="519.3" y="333" text-anchor="middle" fill="#4A1B0C">CTG insert</text>
+<path d="M595.8 278V298M592.8 289L598.8 283" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="676.6" y="274" text-anchor="middle" fill="#2C2C2C">77</text>
+<rect x="603.3" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="630.2" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="657.2" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="684.1" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="711.1" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<rect x="738.0" y="302" width="12" height="6" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<polygon points="595.8,308 757.5,308 757.5,350 595.8,350" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="s" x="676.6" y="333" text-anchor="middle" fill="#04342C">Left sequence</text>
+<path d="M757.5 278V298M754.5 289L760.5 283" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="799.5" y="274" text-anchor="middle" fill="#2C2C2C">40</text>
+<rect x="765.5" y="302" width="12" height="6" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<rect x="793.5" y="302" width="12" height="6" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<rect x="821.5" y="302" width="12" height="6" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<polygon points="757.5,308 841.5,308 841.5,350 757.5,350" fill="#CECBF6" stroke="#534AB7" stroke-width="0.8"/>
+<text class="s" x="799.5" y="333" text-anchor="middle" fill="#26215C">Barcode</text>
+<path d="M841.5 278V298M838.5 289L844.5 283" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="851.0" y="274" text-anchor="middle" fill="#2C2C2C">~9</text>
+<rect x="845.0" y="302" width="12" height="6" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
+<polygon points="841.5,308 860.4,308 856.4,322 860.4,336 856.4,350 841.5,350" fill="#EFEFEF" stroke="#5E5E5E" stroke-width="0.8"/>
+<path d="M860.4 278V298M857.4 289L863.4 283M40 286H860.4" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<path d="M424.3 356V368M476.8 356V368M424.3 364H476.8" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="450.6" y="382" text-anchor="middle" fill="#2C2C2C">Suffix 25</text>
+<path d="M595.8 356V368M648.3 356V368M595.8 364H648.3" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="622.0" y="382" text-anchor="middle" fill="#2C2C2C">Prefix 25</text>
+<path d="M182.8 392V404M235.3 392V404M182.8 400H235.3" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="209.1" y="418" text-anchor="middle" fill="#2C2C2C">DMxxx 25</text>
+<path d="M702.9 392V404M757.5 392V404M702.9 400H757.5" fill="none" stroke="#5E5E5E" stroke-width="0.7"/>
+<text class="s" x="730.2" y="418" text-anchor="middle" fill="#2C2C2C">DM101 26</text>
+<text class="s" x="40.0" y="450" text-anchor="start" fill="#5E5E5E">Lengths in bases, as sequenced. Bricks are to scale except the insert. In the reverse read the DMPK parts are reverse complements.</text>
+</svg>
