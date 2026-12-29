@@ -2,27 +2,163 @@
 
 Short tandem repeats analysis tool (STRAT).
 
-- A - green
-- C - blue
-- G - yellow
-- T - red
-- DEL - white
+## 1. Setup and usage
 
-## 1. Setup
+STRAT runs on Linux only. On Windows, use WSL (Ubuntu).
 
 ```
 cd ~/repositories
 git clone https://github.com/vladimirtomic/strat.git
 ```
 
-### 1.1 Build STRAT docker image
+### 1.1 Python environment
+
+STRAT needs Python 3.14 and the libraries in `requirements.txt`. Either install them in an environment of your own:
+
+```
+cd ~/repositories/strat
+pip install -r requirements.txt
+```
+
+or use the docker image, which includes both:
 
 ```
 cd ~/repositories/strat
 docker build -t strat:latest -f dockerfiles/strat/Dockerfile .
 ```
 
-### 1.2 Run STRAT docker container for notebooks
+```
+docker run \
+--rm \
+-it \
+-v ~/repositories/strat/:/opt/repositories/strat/ \
+-v ~/data/:/opt/data/ \
+strat:latest
+```
+
+The paths in the examples below are the ones inside this container. Without docker, use your own paths.
+
+### 1.2 Run the pipeline
+
+`pipeline.sh` runs all steps for one dataset (ex. one barcode). All settings are environment variables. Set the ones shared by all datasets first:
+
+```
+export STRAT_DIR=/opt/repositories/strat
+export OUT_DIR=/opt/data/output/my_run
+
+export CALLER=hac
+export TOLERANCE='{e<=5}'
+export CORES=6
+
+export PREFIX=AGAAAGAAATGGTCTGTGATCCCCC
+export SUFFIX=CATTCCCGGCTACAAGGACCCTTCG
+export MOTIF_PRIM=CAG
+export MOTIF_SCND=CAG
+
+export ERROR_FWD=CAA
+export ERROR_REV=CTC
+export INTERRUPT=CGG
+```
+
+Then run one dataset:
+
+```
+export DATASET=barcode16
+export FASTQ_DIR=/opt/data/input/my_run/fastq_pass/$DATASET
+bash "$STRAT_DIR/pipeline.sh"
+```
+
+or several, one after another:
+
+```
+for DATASET in barcode16 barcode17; do
+    export DATASET FASTQ_DIR=/opt/data/input/my_run/fastq_pass/$DATASET
+    bash "$STRAT_DIR/pipeline.sh"
+done
+```
+
+| Variable | Meaning | Example (DMPK) |
+|---|---|---|
+| `STRAT_DIR` | Root folder of this repository | `/opt/repositories/strat` |
+| `FASTQ_DIR` | Folder with the FASTQ(.GZ) files of the dataset, only read, never written to | `/opt/data/input/my_run/fastq_pass/barcode16` |
+| `OUT_DIR` | Output folder, created if needed | `/opt/data/output/my_run` |
+| `DATASET` | Dataset name, used to name the output files | `barcode16` |
+| `CALLER` | Basecaller name, used to name the output files | `hac` |
+| `PREFIX`, `SUFFIX` | Sequences right before and after the repeat, in forward orientation | see above |
+| `TOLERANCE` | Errors allowed in each of them, as a `regex` pattern | `{e<=5}` |
+| `CORES` | CPU cores for the prepare step, which uses one core per FASTQ file | `6` |
+| `MOTIF_PRIM`, `MOTIF_SCND` | Repeat motifs at the 5' and 3' end of the insert, the same if there is only one | `CAG`, `CAG` |
+| `ERROR_FWD`, `ERROR_REV` | Most common misreading of the motif in forward and reverse reads, as sequenced, only for plotting | `CAA`, `CTC` |
+| `INTERRUPT` | Interrupt of the repeat, in forward orientation, only for plotting | `CGG` |
+
+- All variables are required. The pipeline checks them, the scripts and the input folder before it starts, and stops if a step fails.
+- Running the same `DATASET` and `CALLER` again overwrites their earlier results.
+- The older `cases*.sh` scripts do not set all of these variables yet, so they stop at this check.
+
+### 1.3 Steps and output
+
+| Step | Script | Output, in `$OUT_DIR` |
+|---|---|---|
+| Prepare: find reads with both flanks | `strat_prepare.py` | `prepare/$DATASET.$CALLER/*.ontarget.tsv`, one per FASTQ file |
+| Merge | `cat` | `workdir/$DATASET.$CALLER.ontarget.tsv` |
+| Process: clean and align the inserts, build consensus | `strat_process.py` | `workdir/$DATASET.$CALLER.ontarget.processed*.tsv` |
+| Plot reads | `strat_plot_reads.py` | `plots/$DATASET.$CALLER.ontarget.reads.wtrf.png` |
+| Plot inserts | `strat_plot_inserts.py` | `plots/$DATASET.$CALLER.ontarget.processed.wtrf.50.png` and `.51.png` |
+| Plot length distributions | `strat_plot_distributions.py` | `plots/$DATASET.$CALLER.ontarget.processed.dist.50.png` and `.51.png` |
+
+- `.50.png` has the inserts of up to 50 motifs, `.51.png` the longer ones. A plot is skipped if it has no inserts.
+- Log and error messages of each script are in `workdir/$DATASET.$CALLER.<script>.std.out` and `.std.err`.
+- Each script can also be run on its own, `--help` lists its parameters.
+
+Colors in the reads plot (reads as sequenced):
+
+- Motif - light blue in forward reads, light red in reverse reads
+- Most common misreading - dim blue in forward reads, dim red in reverse reads
+- Interrupt - green
+- Flanks of on-target reads - white
+- Everything else - dark grey
+
+Colors in the inserts plots (forward orientation). Bases that match the motif are black, the others are:
+
+- A - green
+- C - blue
+- G - yellow
+- T - red
+- DEL - white
+
+### 1.4 Basecall a random selection of reads again (optional)
+
+`strat_basecall.py` selects random reads of one dataset, basecalls them again from the POD5 files with another Dorado model, and also saves the original version of the same reads, to compare the two. It needs [Dorado](https://github.com/nanoporetech/dorado) and a downloaded model, which are not part of the docker image.
+
+```
+python "$STRAT_DIR/scripts/strat_basecall.py" \
+--dataset barcode16 \
+--caller hac6 \
+--caller_orig hac \
+--reads 1000 \
+--seed 1 \
+--batchsize 4 \
+--dorado_path /opt/dorado/bin/dorado \
+--model_path /opt/data/models/dna_r10.4.1_e8.2_400bps_hac@v6.0.0 \
+--fastq_path /opt/data/input/my_run/fastq_pass/barcode16 \
+--pod5_path /opt/data/input/my_run/pod5 \
+--output_path "$OUT_DIR/basecall"
+```
+
+Then run the pipeline on both versions:
+
+```
+export DATASET=barcode16.n1000
+for CALLER in hac hac6; do
+    export CALLER FASTQ_DIR="$OUT_DIR/basecall/$DATASET.$CALLER"
+    bash "$STRAT_DIR/pipeline.sh"
+done
+```
+
+- With a GPU, use `--batchsize 0` to let Dorado choose. Without one, 1,000 reads took about an hour on a laptop with 8 cores.
+- The same seed selects the same reads, so several callers can be compared on them.
+
+### 1.5 Notebooks
 
 ```
 docker run \
@@ -36,48 +172,6 @@ strat:latest
 
 ```
 jupyter notebook --ip 0.0.0.0 --port 8888 --no-browser --allow-root
-```
-
-### 1.3 Run STRAT docker container to execute scripts
-
-```
-docker run \
---rm \
--it \
--v ~/repositories/strat/:/opt/repositories/strat/ \
--v ~/data/:/opt/data/ \
-strat:latest
-```
-
-#### 1.3.1 Execute STRAT prepare script
-
-```
-python /opt/repositories/strat/scripts/strat_prepare.py \
---prefix 'AGAAAGAAATGGTCTGTGATCCCCC' \
---suffix 'CATTCCCGGCTACAAGGACCCTTCG' \
---tolerance '{e<=5}' \
---cores 2 \
---input_path '/opt/data/bc3_1/fastq/guppy/' \
---output_path '/opt/data/bc3_1/output/guppy/'
-```
-
-#### 1.3.2 Merge results of STRAT prepare
-
-```
-cat /opt/data/bc3_1/output/guppy/*.ontarget.tsv 1> /opt/data/workdir/bc3_1.guppy.ontarget.tsv
-```
-
-#### 1.3.3 Execute STRAT process script
-
-```
-python /opt/repositories/strat/scripts/strat_process.py \
---motif_prim 'CAG' \
---motif_scnd 'CAG' \
---threshold '1' \
---input_path '/opt/data/workdir/bc3_1.guppy.ontarget.tsv' \
---output_path '/opt/data/workdir/' \
-1> /opt/data/workdir/bc3_1.guppy.std.out \
-2> /opt/data/workdir/bc3_1.guppy.std.err
 ```
 
 ## 2. Read architecture (DMPK)
