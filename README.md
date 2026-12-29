@@ -128,7 +128,27 @@ Colors in the inserts plots (forward orientation). Bases that match the motif ar
 
 ### 1.4 Basecall a random selection of reads again (optional)
 
-`strat_basecall.py` selects random reads of one dataset, basecalls them again from the POD5 files with another Dorado model, and also saves the original version of the same reads, to compare the two. It needs [Dorado](https://github.com/nanoporetech/dorado) and a downloaded model, which are not part of the docker image.
+`strat_basecall.py` selects random reads of one dataset, basecalls them again from the POD5 files with another Dorado model, and also saves the original version of the same reads, to compare the two. It needs Dorado and a downloaded model, which are not part of the docker image.
+
+Set up [Dorado](https://github.com/nanoporetech/dorado) once (Linux x64, the download is about 3.5 GB):
+
+```
+cd ~
+curl -O https://cdn.oxfordnanoportal.com/software/analysis/dorado-2.2.0-linux-x64.tar.gz
+tar -xzf dorado-2.2.0-linux-x64.tar.gz
+~/dorado-2.2.0-linux-x64/bin/dorado --version
+```
+
+Download a model that matches the chemistry of the run, here HAC v6.0.0 for R10.4.1 (`dorado download --list-yaml` lists all of them):
+
+```
+mkdir -p ~/dorado_models
+~/dorado-2.2.0-linux-x64/bin/dorado download \
+--model dna_r10.4.1_e8.2_400bps_hac@v6.0.0 \
+--models-directory ~/dorado_models
+```
+
+Select the reads and basecall them:
 
 ```
 python "$STRAT_DIR/scripts/strat_basecall.py" \
@@ -138,8 +158,8 @@ python "$STRAT_DIR/scripts/strat_basecall.py" \
 --reads 1000 \
 --seed 1 \
 --batchsize 4 \
---dorado_path /opt/dorado/bin/dorado \
---model_path /opt/data/models/dna_r10.4.1_e8.2_400bps_hac@v6.0.0 \
+--dorado_path ~/dorado-2.2.0-linux-x64/bin/dorado \
+--model_path ~/dorado_models/dna_r10.4.1_e8.2_400bps_hac@v6.0.0 \
 --fastq_path /opt/data/input/my_run/fastq_pass/barcode16 \
 --pod5_path /opt/data/input/my_run/pod5 \
 --output_path "$OUT_DIR/basecall"
